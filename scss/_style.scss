@@ -1,0 +1,54 @@
+@use 'variables' as *;
+
+.navbar-brand {
+     font-weight: 600;
+}
+
+.summary-card {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  .stat-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: purple ;
+  }
+}
+
+
+.task-card {
+  background-color: #fff;
+  border: 1.5px solid $border-light;
+  
+
+  .task-body {
+    padding: 1rem;
+    
+  }
+  .task-opacity {
+    opacity: 0.6;
+  }
+
+  .task-title {
+    font-size: 1.2rem;
+  }
+
+  .middle-line {
+    text-decoration: line-through;
+  }
+
+  .task-footer {
+    padding: 0.6rem 1rem;
+    border-top: 1px solid $border-light;
+  }
+
+  
+}
+
+/* MODALS */
+
+dialog.dialog {
+    margin: auto;
+    background-color: #fff;
+}

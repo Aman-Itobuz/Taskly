@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Assignment TODO APP</title>
+
+<link rel="stylesheet" href="scss/main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+
+
+
+</head>
+<body >
+
+
+  <!-- NAVBAR -->
+
+ <nav class="navbar navbar-expand-lg navbar-light bg-light px-3 px-md-5 py-3">
+  <div class="container">
+
+  <a class="navbar-brand" href="#">Taskly</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href="#">Board <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Calender</a>
+      </li>
+       <li class="nav-item">
+        <a class="nav-link" href="#">Team</a>
+      </li>
+
+    </ul>
+    <form class="form-inline my-2 my-lg-0">
+
+      <button type="button" class="btn btn-primary my-2 my-sm-0" data-bs-toggle="dialog" data-bs-target="#addTaskModal">+ New Task</button>
+        
+    </form>
+  </div>
+</nav>
+
+
+
+  <!-- MAIN CONTENT -->
+  <main class="container py-4 py-md-5">
+
+    
+    <header class="mb-4">
+
+      <h1>Website launch</h1>
+      <p>8 tasks across 3 lists</p>
+
+    </header>
+
+
+
+    <!-- 3 -- 2 - 3 up cards -->
+
+
+    <section class="row mb-4">
+
+
+      <div class="col-12 col-md-4 mb-3 mb-md-0">
+        <div class="summary-card text-center py-4">
+          <span class="stat-number d-block">3</span>
+          <span>To do</span>
+        </div>
+      </div>
+
+
+      <div class="col-12 col-md-4 mb-3 mb-md-0">
+        <div class="summary-card text-center py-4">
+          <span class="stat-number d-block">2</span>
+          <span>In progress</span>
+        </div>
+      </div>
+
+
+      <div class="col-12 col-md-4">
+        <div class="summary-card text-center py-4">
+          <span class="stat-number d-block">3</span>
+          <span>Done</span>
+        </div>
+      </div>
+
+    </section>
+
+   
+
+
+    <!-- to do section -->
+    <section class="row">
+      
+
+      <!-- Column 1 -->
+
+      <div class="col-12 col-md-4 mb-4">
+
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5">To do</h2>
+          <span class="badge badge-pill badge-secondary">3</span>
+        </div>
+
+
+        <div class="task-card mb-3">
+          <div class="task-body">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title">Write the homepage copy</h3>
+              <span class="badge badge-danger">High</span>
+            </div>
+            
+            <p class="task-desc text-muted mb-0">Draft the hero text and three feature blurbs.</p>
+          </div>
+          <div class="task-footer d-flex justify-content-between align-items-center">
+            <span>Due Dec 22</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+        </div>
+
+
+
+        <div class="task-card mb-3">
+          <div class="task-body">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title">Pick a colour palette</h3>
+              <span class="badge badge-warning">Medium</span>
+            </div>
+
+            <p class="task-desc text-muted mb-0">Choose 1 brand colour and 2 neutrals.</p>
+          </div>
+          <div class="task-footer d-flex justify-content-between align-items-center">
+            <span>Due Dec 23</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+
+        </div>
+
+
+        <div class="task-card mb-3">
+
+          <div class="task-body">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title">Collect logo files</h3>
+              <span class="badge badge-success">Low</span>
+            </div>
+            <p class="task-desc text-muted mb-0">Ask the client for SVG and PNG versions.</p>
+          </div>
+          <div class="task-footer d-flex justify-content-between align-items-center">
+            <span>Due Dec 26</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+        </div>
+
+      </div>
+
+
+
+
+
+      <!-- Column 2 -->
+
+
+      <div class="col-12 col-md-4 mb-4">
+
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5">In progress</h2>
+          <span class="badge badge-pill badge-primary">2</span>
+        </div>
+
+
+        <div class="task-card mb-3">
+
+          <div class="task-body">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title">Build the navbar</h3>
+              <span class="badge badge-danger">High</span>
+            </div>
+            <p class="task-desc text-muted mb-0">Brand, three links and a button.</p>
+          </div>
+          <div class="task-footer d-flex justify-content-between align-items-center">
+            <span>Due Dec 20</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+        </div>
+
+
+
+        <div class="task-card mb-3">
+
+          <div class="task-body">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title">Design the pricing cards</h3>
+              <span class="badge badge-warning">Medium</span>
+            </div>
+            <p class="task-desc text-muted mb-0">Three plans side by side.</p>
+          </div>
+          <div class="task-footer d-flex justify-content-between align-items-center">
+            <span>Due Dec 21</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+
+
+      <!-- COLUMN 3: DONE -->
+
+
+      <div class="col-12 col-md-4 mb-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h5">Done</h2>
+          <span class="badge badge-pill badge-success">3</span>
+        </div>
+
+
+        <div class="task-card task-done mb-3">
+
+          <div class="task-body task-opacity">
+            <div class="d-flex   justify-content-between align-items-start mb-1">
+              <h3 class="task-title middle-line">Set up the project folder</h3>
+              <span class="badge badge-success">Low</span>
+            </div>
+            <p class="task-desc text-muted mb-0">index.html, css and assets.</p>
+          </div>
+          <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
+            <span>Due Dec 17</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+
+        </div>
+
+
+        <div class="task-card task-done mb-3">
+
+          <div class="task-body task-opacity">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title middle-line">Add Bootstrap from the CDN</h3>
+              <span class="badge badge-success">Low</span>
+            </div>
+            <p class="task-desc text-muted mb-0">CSS link in the head.</p>
+          </div>
+          <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
+            <span>Due Dec 17</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+
+        </div>
+
+
+        <div class="task-card task-done mb-3">
+
+          <div class="task-body task-opacity">
+            <div class="d-flex  justify-content-between align-items-start mb-1">
+              <h3 class="task-title middle-line">Sketch the page on paper</h3>
+              <span class="badge badge-warning">Medium</span>
+            </div>
+            <p class="task-desc text-muted mb-0">One wireframe for desktop.</p>
+          </div>
+          <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
+            <span>Due Dec 16</span>
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+
+
+  <!-- DELETE MODALS -->
+
+  <dialog class="dialog border-0 rounded p-0 shadow-lg" id="deleteTaskModal" aria-labelledby="deleteTaskModal">
+
+    <div class="modal-header d-flex justify-content-between border-bottom-0 pb-1">
+      <h5 cclass="modal-title font-weight-bold" id="deleteTaskModalLabel">Delete task?</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close">X</button>
+    </div>
+
+   <div class="modal-body py-2">
+      <p class="mb-0 text-dark">This task will be removed from the board.</p>
+   </div>
+
+  <div class="modal-footer border-top-0 pt-3">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="dialog">Keep it</button>
+    <button type="button" class="btn btn-danger" data-bs-dismiss="dialog">Delete</button>
+  </div>
+
+</dialog>
+
+
+<!-- NEW TASK ADD MODAL -->
+
+  <dialog class="dialog border-0 rounded p-0 shadow-lg" id="addTaskModal" aria-labelledby="addTaskModal">
+
+    <div class="modal-header border-bottom-0 pb-2">
+      <h5 class="modal-title font-weight-bold" id="addTaskModalLabel">New task</h5>
+      <button type="button" class="close" data-bs-dismiss="dialog" aria-label="Close">X</button>
+    </div>
+
+   <div class="modal-body pt-2">
+      <form>
+
+        <div class="form-group">
+          <label for="sizesInputDefault" class="form-label">Title</label>
+          <input class="form-control" type="text" id="sizesInputDefault" placeholder="What needs doing" aria-label="Default input example">
+       </div>
+       
+       <div class="form-group">
+        <label for="sizesTextareaDefault" class="form-label">Notes</label>
+        <textarea class="form-control" id="sizesTextareaDefault"  aria-label="Default textarea example"></textarea>
+      </div>
+      
+      <div class="form-row">
+      <div class="form-group col-md-6">
+
+        <label for="taskListSelect">List</label>
+        <select class="custom-select" id="taskListSelect">
+            <option value="todo" selected>To do</option>
+            <option value="inprogress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+     </div>
+     
+     <div class="form-group col-md-6">
+       <label for="taskDueDate">Due date</label>
+       <input type="date" class="form-control" id="taskDueDate">
+     </div>
+     </div>
+
+
+     <div class="form-group">
+        <label class="d-block">Priority</label>
+
+        <div class="btn-group btn-group-toggle w-100 priority-group" data-toggle="buttons">
+            <label class="btn btn-outline-success w-100">
+              <input type="radio" name="priority" id="priorityLow" autocomplete="off"> Low
+            </label>
+            <label class="btn btn-outline-warning w-100 active">
+               <input type="radio" name="priority" id="priorityMedium" autocomplete="off" checked> Medium
+            </label>
+             <label class="btn btn-outline-danger w-100">
+                 <input type="radio" name="priority" id="priorityHigh" autocomplete="off"> High
+            </label>
+         </div>
+      </div>
+
+     <div class="form-group form-check mb-0">
+          <input type="checkbox" class="form-check-input" id="remindCheckbox">
+          <label class="form-check-label" for="remindCheckbox">Remind me the day before</label>
+     </div>
+
+      </form>
+   </div>
+
+  <div class="modal-footer border-top-0 pt-2">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="dialog">Cancel</button>
+    <button type="button" class="btn btn-primary" data-bs-dismiss="dialog">Add task</button>
+  </div>
+
+</dialog>
+
+
+
+
+</main>
+
+</div>
+
+  
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+</body>
+</html>
