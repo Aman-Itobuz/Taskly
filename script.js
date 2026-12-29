@@ -1,13 +1,9 @@
 const STORAGE_KEY = "taskly-to-do-aman";
 
-function getCurrTime(){
-    return new Date(new Date().getTime() - new Date().getTimezoneOffset() * 60000).toISOString();
-}
-
 const initialTasks = [
-    { id: getCurrTime(), title: "Write the homepage copy", description: "Draft the hero text and three feature blurbs.", priority: "High", due: "2026-12-22", status: "todo" },
-    { id: getCurrTime(), title: "Pick a colour palette", description: "Choose 1 brand colour and 2 neutrals.", priority: "Medium", due: "2026-12-23", status: "todo" },
-    { id: getCurrTime(), title: "Collect logo files", description: "Ask the client for SVG and PNG versions.", priority: "Low", due: "2026-12-26", status: "todo" },
+    { id: 1, title: "Write the homepage copy", description: "Draft the hero text and three feature blurbs.", priority: "High", due: "2026-12-22", status: "todo" },
+    { id: 2, title: "Pick a colour palette", description: "Choose 1 brand colour and 2 neutrals.", priority: "Medium", due: "2026-12-23", status: "todo" },
+    { id: 3, title: "Collect logo files", description: "Ask the client for SVG and PNG versions.", priority: "Low", due: "2026-12-26", status: "todo" },
     { id: 4, title: "Build the navbar", description: "Brand, three links and a button.", priority: "High", due: "2026-12-20", status: "inprogress" },
     { id: 5, title: "Design the pricing cards", description: "Three plans side by side.", priority: "Medium", due: "2026-12-21", status: "inprogress" },
     { id: 6, title: "Set up the project folder", description: "index.html, css and assets.", priority: "Low", due: "2026-12-17", status: "done" },
@@ -16,9 +12,11 @@ const initialTasks = [
 ];
 
 let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialTasks;
-
 let deleteId = null;
-let deletecard = null ;
+const deleteModal = document.querySelector("#deleteTaskModal");
+const addModal = document.querySelector("#addTaskModal");
+const taskForm = addModal.querySelector("form");
+
 
 // save tasks
 function saveTasks() {
@@ -28,8 +26,7 @@ function saveTasks() {
 // display tasks and update it -- here
 function renderTasks() {
     document.querySelectorAll(".task-card").forEach(card => {
-        const title = card.querySelector(".task-title").textContent.trim();
-        const task = tasks.find(item => item.title === title);
+        const task = tasks.find(item => String(item.id) === card.dataset.taskId);
 
         if (!task) {
             card.remove();
@@ -38,49 +35,89 @@ function renderTasks() {
 
         card.querySelector(".btn-outline-danger").onclick = () => {
             deleteId = task.id;
-            deletecard = card;
+            deleteModal.showModal();
         };
     });
+
+
+    const counts = { todo: 0, inprogress: 0, done: 0 };
+
+    tasks.forEach(task => {
+    counts[task.status]++;
+    });
+
+   ["todo", "inprogress", "done"].forEach((status, index) => {
+       const count = counts[status];
+       document.querySelectorAll(".stat-number")[index].textContent = count;
+    });
+    
+    document.querySelector("main header p").textContent = `${tasks.length} tasks across 3 lists`;
 }
+
 
 // add task -- here
-// let createTasks = () => {
-//   tasks.innerHTML = "";
-//   data.map((x, y) => {
-//     return (tasks.innerHTML += `
-//         <div class="task-card mb-3">
-//           <div class="task-body">
-//             <div class="d-flex  justify-content-between align-items-start mb-1">
-//               <h3 class="task-title">${x.title}</h3>
-//               <span class="badge badge-danger">${x.priority}</span>
-//             </div>
-            
-//             <p class="task-desc text-muted mb-0">${x.description}</p>
-//           </div>
-//           <div class="task-footer d-flex justify-content-between align-items-center">
-//             <span>${x.due}</span>
-//             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
-//           </div>
-//         </div>
-//     `);
-//   });
+function addTask() {
 
-// };
+    const title = document.querySelector("#sizesInputDefault").value.trim();
+    if (title === "") {
+        alert("Please enter title!");
+        return;
+    }
+
+    const task = {
+        id: Date.now(),
+        title: title,
+        description: document.querySelector("#sizesTextareaDefault").value,
+        priority: document.querySelector('input[name="priority"]:checked').id.replace("priority", ""),
+        due: document.querySelector("#taskDueDate").value,
+        status: document.querySelector("#taskListSelect").value,
+        reminder: document.querySelector("#remindCheckbox").checked
+    } ;
+
+    tasks.push(task);
+
+    const column = document.querySelector(`[data-task-list="${task.status}"]`);
+    const card = document.createElement("div");
+    const priorityClass = { High: "danger", Medium: "warning", Low: "success" }[task.priority];
+    const isDone = task.status === "done";
+   
+
+    card.innerHTML = `
+        <div class="task-body${isDone ? " task-opacity" : ""}">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+                <h3 class="task-title${isDone ? " middle-line" : ""}"></h3>
+                <span class="badge badge-${priorityClass}"></span>
+            </div>
+            <p class="task-desc text-muted mb-0"></p>
+        </div>
+        <div class="task-footer${isDone ? " task-opacity" : ""} d-flex justify-content-between align-items-center">
+            <span></span>
+            <button type="button" class="btn btn-outline-danger btn-sm">Delete</button>
+        </div>`;
+
+    card.querySelector(".task-title").textContent = task.title;
+    card.querySelector(".badge").textContent = task.priority;
+    card.querySelector(".task-desc").textContent = task.description;
+    card.querySelector(".task-footer span").textContent = task.due ? `Due ${task.due}` : "No due date";
+    column.append(card);
 
 
-// delete task
-function deleteTask() {
-    if(deleteId === null) return ;
-    tasks = tasks.filter(task => task.id !== deleteId);
-    //json save - local storage - saveTask()
-    //renderTasks()
-
-    if(deletecard) deletecard.remove() ;
-    deleteId = null ;
-    deletecard = null ;
-    
     saveTasks();
+    taskForm.reset();
+    addModal.close();
+    renderTasks();
 }
 
-document.querySelector(".btn-danger").onclick = deleteTask;
+addModal.querySelector(".modal-footer .btn-primary").onclick = addTask;
+
+// delete task - here
+deleteModal.querySelector(".btn-danger").onclick = () => {
+    tasks = tasks.filter(task => task.id !== deleteId);
+    deleteId = null;
+
+    saveTasks() ;
+    renderTasks();
+    deleteModal.close();
+};
+
 renderTasks();
