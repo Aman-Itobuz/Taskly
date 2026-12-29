@@ -12,10 +12,6 @@ const initialTasks = [
 ];
 
 let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialTasks;
-let tasklyTasks = tasks ;
-
-const addModal = document.getElementById("addTaskModal");
-const deleteModal = document.getElementById("deleteTaskModal");
 
 let deleteId = null;
 let deletecard = null ;
@@ -25,14 +21,9 @@ function saveTasks() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
-// display tasks -- here
+// display tasks and update it -- here
 
 function renderTasks() {
-
-//     let saved = localStorage.getItem("tasks");
-//     if (saved !== null) {
-//     tasks = JSON.parse(saved);
-//   }
     document.querySelectorAll(".task-card").forEach(card => {
         const title = card.querySelector(".task-title").textContent.trim();
         const task = tasks.find(item => item.title === title);
@@ -45,29 +36,8 @@ function renderTasks() {
         card.querySelector(".btn-outline-danger").onclick = () => {
             deleteId = task.id;
             deletecard = card;
-            deleteModal.showModal();
         };
-
-        card.innerHTML = ` <div class="task-card mb-3">
-          <div class="task-body">
-            <div class="d-flex  justify-content-between align-items-start mb-1">
-              <h3 class="task-title">Pick a colour palette</h3>
-              <span class="badge badge-warning">Medium</span>
-            </div>
-
-            <p class="task-desc text-muted mb-0">Choose 1 brand colour and 2 neutrals.</p>
-          </div>
-          <div class="task-footer d-flex justify-content-between align-items-center">
-            <span>Due Dec 23</span>
-            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
-          </div>
-
-        </div>` ; 
     });
-    
-  
-
-    //saveTasks();
 }
 
 
@@ -79,19 +49,9 @@ function deleteTask() {
     if(deletecard) deletecard.remove() ;
     deleteId = null ;
     deletecard = null ;
-    console.log(tasks) ;
     
     saveTasks();
-
-    deleteModal.close();
 }
 
-
 document.querySelector(".btn-danger").onclick = deleteTask;
-
-
-document.querySelectorAll("#addTaskModal .btn-secondary, #addTaskModal .btn-close, #deleteTaskModal .btn-secondary, #deleteTaskModal .btn-close").forEach(btn => {
-    btn.onclick = () => btn.closest("dialog").close();
-});
-
 renderTasks();
