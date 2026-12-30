@@ -11,16 +11,17 @@ const initialTasks = [
     { id: 8, title: "Sketch the page on paper", description: "One wireframe for desktop.", priority: "Medium", due: "2026-12-16", status: "done" }
 ];
 
-let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialTasks;
-let deleteId = null;
-const deleteModal = document.querySelector("#deleteTaskModal");
-const addModal = document.querySelector("#addTaskModal");
-const taskForm = addModal.querySelector("form");
+let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || initialTasks ;
+let deleteId = null ;
+const deleteModal = document.querySelector("#deleteTaskModal") ;
+const addModal = document.querySelector("#addTaskModal") ;
+const taskForm = addModal.querySelector("form") ;
+
 
 
 // save tasks
 function saveTasks() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)) ;
 }
 
 // display tasks and update it -- here
@@ -29,39 +30,40 @@ function renderTasks() {
         const task = tasks.find(item => String(item.id) === card.dataset.taskId);
 
         if (!task) {
-            card.remove();
-            return;
+            card.remove() ;
+            return ;
         }
 
         card.querySelector(".btn-outline-danger").onclick = () => {
-            deleteId = task.id;
-            deleteModal.showModal();
+            deleteId = task.id ;
+            deleteModal.showModal() ;
         };
     });
 
 
-    const counts = { todo: 0, inprogress: 0, done: 0 };
+    const counts = { todo: 0, inprogress: 0, done: 0 } ;
 
     tasks.forEach(task => {
-    counts[task.status]++;
+    counts[task.status]++ ;
     });
 
    ["todo", "inprogress", "done"].forEach((status, index) => {
-       const count = counts[status];
-       document.querySelectorAll(".stat-number")[index].textContent = count;
+       const count = counts[status] ;
+       document.querySelector(`[data-task-list="${status}"] .badge`).textContent = count ;
+       document.querySelectorAll(".stat-number")[index].textContent = count ;
     });
     
-    document.querySelector("main header p").textContent = `${tasks.length} tasks across 3 lists`;
+    document.querySelector("main header p").textContent = `${tasks.length} tasks across 3 lists` ;
 }
 
 
 // add task -- here
 function addTask() {
 
-    const title = document.querySelector("#sizesInputDefault").value.trim();
+    const title = document.querySelector("#sizesInputDefault").value.trim() ;
     if (title === "") {
-        alert("Please enter title!");
-        return;
+        alert("Please enter title!") ;
+        return ;
     }
 
     const task = {
@@ -74,14 +76,14 @@ function addTask() {
         reminder: document.querySelector("#remindCheckbox").checked
     } ;
 
-    tasks.push(task);
+    tasks.push(task) ;
 
-    const column = document.querySelector(`[data-task-list="${task.status}"]`);
+    const column = document.querySelector(`[data-task-list="${task.status}"]`) ;
     const card = document.createElement("div");
-    const priorityClass = { High: "danger", Medium: "warning", Low: "success" }[task.priority];
+    const priorityClass = { High: "danger", Medium: "warning", Low: "success" }[task.priority] ;
     const isDone = task.status === "done";
-   
-
+    card.className = `task-card mb-3${isDone ? " task-done" : ""}`;
+    card.dataset.taskId = task.id;
     card.innerHTML = `
         <div class="task-body${isDone ? " task-opacity" : ""}">
             <div class="d-flex justify-content-between align-items-start mb-1">
@@ -94,21 +96,19 @@ function addTask() {
             <span></span>
             <button type="button" class="btn btn-outline-danger btn-sm">Delete</button>
         </div>`;
-
-    card.querySelector(".task-title").textContent = task.title;
-    card.querySelector(".badge").textContent = task.priority;
-    card.querySelector(".task-desc").textContent = task.description;
+    card.querySelector(".task-title").textContent = task.title ;
+    card.querySelector(".badge").textContent = task.priority ;
+    card.querySelector(".task-desc").textContent = task.description ;
     card.querySelector(".task-footer span").textContent = task.due ? `Due ${task.due}` : "No due date";
     column.append(card);
 
-
-    saveTasks();
-    taskForm.reset();
-    addModal.close();
-    renderTasks();
+    saveTasks() ;
+    taskForm.reset() ;
+    addModal.close() ;
+    renderTasks() ;
 }
 
-addModal.querySelector(".modal-footer .btn-primary").onclick = addTask;
+addModal.querySelector(".modal-footer .btn-primary").onclick = addTask ;
 
 // delete task - here
 deleteModal.querySelector(".btn-danger").onclick = () => {
@@ -116,8 +116,8 @@ deleteModal.querySelector(".btn-danger").onclick = () => {
     deleteId = null;
 
     saveTasks() ;
-    renderTasks();
-    deleteModal.close();
+    renderTasks() ;
+    deleteModal.close() ;
 };
 
-renderTasks();
+renderTasks() ;
