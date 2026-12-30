@@ -120,6 +120,7 @@
           </div>
           <div class="task-footer d-flex justify-content-between align-items-center">
             <span>Due Dec 22</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
         </div>
@@ -137,6 +138,7 @@
           </div>
           <div class="task-footer d-flex justify-content-between align-items-center">
             <span>Due Dec 23</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
 
@@ -154,6 +156,7 @@
           </div>
           <div class="task-footer d-flex justify-content-between align-items-center">
             <span>Due Dec 26</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
         </div>
@@ -187,6 +190,7 @@
           </div>
           <div class="task-footer d-flex justify-content-between align-items-center">
             <span>Due Dec 20</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
         </div>
@@ -204,6 +208,7 @@
           </div>
           <div class="task-footer d-flex justify-content-between align-items-center">
             <span>Due Dec 21</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
 
@@ -237,6 +242,7 @@
           </div>
           <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
             <span>Due Dec 17</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
 
@@ -254,6 +260,7 @@
           </div>
           <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
             <span>Due Dec 17</span>
+           <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
 
@@ -271,6 +278,7 @@
           </div>
           <div class="task-footer task-opacity d-flex justify-content-between align-items-center">
             <span>Due Dec 16</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#editTaskModal">Edit</button>
             <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="dialog" data-bs-target="#deleteTaskModal">Delete</button>
           </div>
         </div>
@@ -376,6 +384,79 @@
 </dialog>
 
 
+
+
+
+<!-- EDIT TASK -->
+
+  <dialog class="dialog border-0 rounded p-0 shadow-lg" id="editTaskModal" aria-labelledby="editTaskModal">
+
+    <div class="modal-header border-bottom-0 pb-2">
+      <h5 class="modal-title font-weight-bold" id="editTaskModalLabel">Edit task</h5>
+      <button type="button" class="close" data-bs-dismiss="dialog" aria-label="Close">X</button>
+    </div>
+
+   <div class="modal-body pt-2">
+      <form>
+
+        <div class="form-group">
+          <label for="sizesInputDefault" class="form-label">Title</label>
+          <input class="form-control" type="text" id="sizesInputDefault" placeholder="What needs doing" aria-label="Default input example">
+       </div>
+       
+       <div class="form-group">
+        <label for="sizesTextareaDefault" class="form-label">Notes</label>
+        <textarea class="form-control" id="sizesTextareaDefault"  aria-label="Default textarea example"></textarea>
+      </div>
+      
+      <div class="form-row">
+      <div class="form-group col-md-6">
+
+        <label for="taskListSelect">List</label>
+        <select class="custom-select" id="taskListSelect">
+            <option value="todo" selected>To do</option>
+            <option value="inprogress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+     </div>
+     
+     <div class="form-group col-md-6">
+       <label for="taskDueDate">Due date</label>
+       <input type="date" class="form-control" id="taskDueDate">
+     </div>
+     </div>
+
+
+     <div class="form-group">
+        <label class="d-block">Priority</label>
+
+        <div class="btn-group btn-group-toggle w-100 priority-group" data-toggle="buttons">
+            <label class="btn btn-outline-success w-100">
+              <input type="radio" name="priority" id="priorityLow" autocomplete="off"> Low
+            </label>
+            <label class="btn btn-outline-warning w-100 active">
+               <input type="radio" name="priority" id="priorityMedium" autocomplete="off" checked> Medium
+            </label>
+             <label class="btn btn-outline-danger w-100">
+                 <input type="radio" name="priority" id="priorityHigh" autocomplete="off"> High
+            </label>
+         </div>
+      </div>
+
+     <div class="form-group form-check mb-0">
+          <input type="checkbox" class="form-check-input" id="remindCheckbox">
+          <label class="form-check-label" for="remindCheckbox">Remind me the day before</label>
+     </div>
+
+      </form>
+   </div>
+
+  <div class="modal-footer border-top-0 pt-2">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="dialog">Cancel</button>
+    <button type="button" class="btn btn-primary">Save Task</button>
+  </div>
+
+</dialog>
 
 
 </main>
